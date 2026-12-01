@@ -257,6 +257,39 @@ footer b{color:var(--tx)}
 .acts .btn{flex:1 1 200px}
 .btn.wa{background:#1FAF5A;color:#fff;box-shadow:0 10px 24px -10px rgba(31,175,90,.8)}
 
+.pform{display:grid;gap:12px;border-top:1px solid var(--ln);padding-top:16px}
+.metodos{border:0;margin:0;padding:0;display:grid;gap:8px}
+.metodos legend{font:700 16px var(--display);margin-bottom:8px}
+.met{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ln);border-radius:16px;padding:12px 14px;cursor:pointer}
+.met:has(input:checked){border-color:var(--sky);background:#EFF8FE}
+.met input{accent-color:var(--sky);width:18px;height:18px}
+.met span{flex:1;display:grid}
+.met b{font-size:15.5px}
+.met small{color:var(--mut);font-size:13px}
+.met em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ok);background:#DCFCE7;padding:3px 9px;border-radius:99px}
+.fld{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--tx)}
+.fld input,.fld select{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--tx);width:100%}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--sky)}
+.fld small,.hint{font-weight:400;color:var(--mut);font-size:12.5px}
+.sinpe{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}
+.err{color:#B91C1C;background:#FEE2E2;border-radius:10px;padding:10px 12px;font-size:14px}
+.btn.big{padding:17px 24px;font-size:16.5px;width:100%}
+.btn[disabled]{opacity:.6;cursor:wait}
+.secure{text-align:center;font-size:12.5px;color:var(--mut)}
+.alt{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
+.alt summary{font-size:14.5px}
+.alt[open] summary{margin-bottom:12px}
+.alt .acts{margin-top:12px}
+.paybox{display:grid;gap:14px;text-align:center;justify-items:center}
+.paybox .amt{font:700 44px/1 var(--display);letter-spacing:-.03em}
+.paybox .to{font:700 30px var(--display);letter-spacing:.02em;background:var(--bg);border:1px dashed var(--sky);border-radius:14px;padding:10px 18px}
+.paybox p{color:var(--mut);max-width:40ch}
+.paybox b{color:var(--tx)}
+.wait{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--blue);font-weight:600}
+.wait i{width:16px;height:16px;border-radius:50%;border:2.5px solid #BAE6FD;border-top-color:var(--sky);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.okmark{width:72px;height:72px;border-radius:50%;background:#DCFCE7;color:var(--ok);display:grid;place-items:center;font-size:38px;font-weight:700}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.row,.wt,.floatlg{animation:none}.bub{opacity:1;transform:none;transition:none}.wall{transition:none}}
 </style>
 </head><body>
@@ -271,9 +304,9 @@ footer b{color:var(--tx)}
   <div>
     <span class="chip"><i></i>Le atendemos por WhatsApp</span>
     <h1>Su serie, hoy mismo.<br><span>Sin tarjeta.</span></h1>
-    <p class="lead">Netflix, Disney+, Max, Spotify y más, <b>desde ₡2.500 al mes</b>. Paga por SINPE y su perfil le llega por WhatsApp en minutos.</p>
+    <p class="lead">Netflix, Disney+, Max, Spotify y más, <b>desde ₡2.500 al mes</b>. Paga por SINPE Móvil o con tarjeta y su perfil le llega por WhatsApp en minutos.</p>
     <div class="ctas"><a class="btn w" href="#catalogo">Ver precios</a><a class="btn g" href="#combos">Ver combos</a></div>
-    <div class="ticks"><span>Pago por SINPE</span><span>Llega en minutos</span><span>Si falla, se lo reponemos</span></div>
+    <div class="ticks"><span>SINPE o tarjeta</span><span>Llega en minutos</span><span>Si falla, se lo reponemos</span></div>
   </div>
   <div class="wallwrap" aria-label="Plataformas disponibles"><div class="wall" id="wall"></div></div>
 </div></header>
@@ -305,7 +338,7 @@ footer b{color:var(--tx)}
   <div>
     <div class="sh rv" style="margin-bottom:22px"><span class="eyebrow">Así le llega</span><h2>Paga por SINPE. En minutos está viendo.</h2><p>Todo pasa por WhatsApp, con una persona del otro lado.</p></div>
     <div class="feats">
-      <div class="feat rv"><i>💸</i><div><b>Sin tarjeta</b><span>Paga con SINPE Móvil, como siempre.</span></div></div>
+      <div class="feat rv"><i>💸</i><div><b>SINPE o tarjeta</b><span>Pago seguro con ONVO, al mismo precio.</span></div></div>
       <div class="feat rv"><i>⚡</i><div><b>En minutos</b><span>Le mandamos su perfil y cómo entrar.</span></div></div>
       <div class="feat rv"><i>🛡️</i><div><b>Con garantía</b><span>Si deja de funcionar, se lo reponemos sin costo.</span></div></div>
     </div>
@@ -316,8 +349,8 @@ footer b{color:var(--tx)}
   <div class="sh rv"><span class="eyebrow">Así de fácil</span><h2>Cuatro pasos y listo.</h2><p>Ni tarjeta, ni registros, ni apps nuevas.</p></div>
   <div class="steps">
     <div class="step rv"><span class="n">1</span><h3>Escoja</h3><p>Una plataforma o un combo, por 1 o 3 meses.</p></div>
-    <div class="step rv"><span class="n">2</span><h3>Mande el pedido</h3><p>Le llega listo a nuestro WhatsApp.</p></div>
-    <div class="step rv"><span class="n">3</span><h3>Pague por SINPE</h3><p>Le damos el monto exacto.</p></div>
+    <div class="step rv"><span class="n">2</span><h3>Deje su WhatsApp</h3><p>Ahí le mandamos su perfil.</p></div>
+    <div class="step rv"><span class="n">3</span><h3>Pague aquí mismo</h3><p>Por SINPE Móvil o con tarjeta, al mismo precio.</p></div>
     <div class="step rv"><span class="n">4</span><h3>A ver</h3><p>Su perfil le llega en minutos.</p></div>
   </div>
 </div></section>
@@ -363,12 +396,13 @@ footer b{color:var(--tx)}
 <section id="preguntas" class="pad white"><div class="in">
   <div class="sh rv"><span class="eyebrow">Dudas</span><h2>Preguntas frecuentes</h2></div>
   <div class="faq">
-    <details><summary>¿Cuánto tardan en entregar?</summary><p>Por lo general, menos de 10 minutos después de su SINPE, dentro del horario.</p></details>
-    <details><summary>¿Necesito tarjeta de crédito?</summary><p>No. Todo se paga por SINPE Móvil.</p></details>
+    <details><summary>¿Cuánto tardan en entregar?</summary><p>Por lo general, menos de 10 minutos después de su pago, dentro del horario.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Aquí mismo, por SINPE Móvil o con tarjeta, al mismo precio. No necesita tarjeta de crédito: con SINPE Móvil basta.</p></details>
+    <details><summary>¿Es seguro pagar aquí?</summary><p>Sí. El cobro lo procesa ONVO, una plataforma de pagos de Costa Rica. Nosotros nunca vemos los datos de su tarjeta.</p></details>
     <details><summary>¿La cuenta queda a mi nombre?</summary><p>No. Recibe un perfil dentro de una cuenta que administramos nosotros. Por eso sale más barato.</p></details>
     <details><summary>¿Qué pasa si mi acceso deja de funcionar?</summary><p>Nos escribe por WhatsApp y se lo reponemos sin costo mientras su plan esté vigente.</p></details>
     <details><summary>¿Puedo usarlo en el televisor?</summary><p>Sí, en Smart TV, celular, tableta o computadora, con la aplicación de cada plataforma.</p></details>
-    <details><summary>¿Cómo renuevo?</summary><p>Le escribimos antes de que venza. Contesta, paga por SINPE y listo.</p></details>
+    <details><summary>¿Cómo renuevo?</summary><p>Le escribimos antes de que venza. Contesta, paga por SINPE Móvil o tarjeta y listo.</p></details>
     <details><summary>¿Tienen reembolso?</summary><p>Si no podemos reponer su acceso, le devolvemos la parte del mes que no usó.</p></details>
   </div>
 </div></section>
@@ -377,7 +411,7 @@ footer b{color:var(--tx)}
   <div class="cta-card rv">
     <span class="eyebrow" style="color:#BAE6FD">Desde ₡2.500 al mes</span>
     <h2>¿Qué va a ver esta noche?</h2>
-    <p>Arme su pedido en un minuto. Le contestamos por WhatsApp con el monto para el SINPE.</p>
+    <p>Arme su pedido, pague por SINPE Móvil o tarjeta y su perfil le llega por WhatsApp.</p>
     <a class="btn w" href="#catalogo">Armar mi pedido</a>
     <div class="ghost" aria-hidden="true" id="ghost"></div>
   </div>
@@ -398,10 +432,35 @@ footer b{color:var(--tx)}
   <div class="top"><h2 id="cartTitle" style="font-size:24px">Su pedido</h2><button class="x" type="button" id="closeCart">Cerrar</button></div>
   <div id="lines"></div>
   <div class="tot"><span>Total</span><span id="sheetTotal">₡0</span></div>
-  <p class="pay">Pago por <b>SINPE Móvil</b> al número que le damos por WhatsApp. Este es el mensaje que se va a enviar:</p>
-  <div class="msg" id="msg"></div>
-  <div class="acts"><a class="btn wa" id="waLink" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn o" type="button" id="copyMsg">Copiar mensaje</button></div>
-  <p class="empty" id="copyNote" hidden></p>
+  <form id="payForm" class="pform" novalidate>
+    <fieldset class="metodos"><legend>¿Cómo quiere pagar?</legend>
+      <label class="met"><input type="radio" name="metodo" value="sinpe" checked><span><b>SINPE Móvil</b><small>Desde su banco, en un minuto</small></span><em>Recomendado</em></label>
+      <label class="met"><input type="radio" name="metodo" value="tarjeta"><span><b>Tarjeta</b><small>Débito o crédito, mismo precio</small></span></label>
+    </fieldset>
+    <label class="fld">Su nombre<input name="nombre" autocomplete="name" required maxlength="80"></label>
+    <label class="fld">Su WhatsApp<input name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="8888 8888" required><small>Ahí le mandamos su perfil.</small></label>
+    <div id="sinpeFields" class="sinpe">
+      <label class="fld">Número desde el que hará el SINPE<input name="sinpe" inputmode="tel" placeholder="Igual que su WhatsApp"></label>
+      <div class="row2">
+        <label class="fld">Tipo de cédula<select name="cedulaTipo"><option value="0">Física</option><option value="1">DIMEX</option><option value="3">Jurídica</option></select></label>
+        <label class="fld">Cédula de esa cuenta<input name="cedula" inputmode="numeric" placeholder="1 2345 6789"></label>
+      </div>
+      <small class="hint">ONVO la usa para reconocer su SINPE. Debe ser la del dueño de la cuenta.</small>
+    </div>
+    <p class="err" id="payErr" hidden></p>
+    <button class="btn p big" type="submit" id="payBtn">Pagar <span id="payAmt">₡0</span></button>
+    <p class="secure">🔒 Pago seguro con ONVO · Mismo precio con SINPE o tarjeta</p>
+  </form>
+  <details class="alt"><summary>Prefiero escribir por WhatsApp primero</summary>
+    <div class="msg" id="msg"></div>
+    <div class="acts"><a class="btn wa" id="waLink" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn o" type="button" id="copyMsg">Copiar mensaje</button></div>
+    <p class="empty" id="copyNote" hidden></p>
+  </details>
+</div></div>
+
+<div class="sheet" id="paySheet" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="top"><h2 id="payTitle" style="font-size:24px">Su pago</h2><button class="x" type="button" id="closePay">Cerrar</button></div>
+  <div id="payBody"></div>
 </div></div>
 
 <script>
@@ -483,6 +542,7 @@ function renderCart(){
  $("lines").innerHTML=ls.length?ls.map(([id,q])=>`<div class="line"><span class="nm">${lg(ITEMS[id].ic)}<span>${ITEMS[id].n}<br><span style="color:var(--mut);font-size:13px">${crc(ITEMS[id].p*q)}</span></span></span><span class="q"><button type="button" data-dec="${id}" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="Agregar uno">+</button></span></div>`).join(""):`<p class="empty">Todavía no ha agregado plataformas.</p>`;
  const m=message();$("msg").textContent=m||"Agregue plataformas para armar su mensaje.";
  $("waLink").href=m?`https://wa.me/${WA}?text=${encodeURIComponent(m)}`:`https://wa.me/${WA}`;
+ $("payAmt").textContent=crc(tot);$("payForm").hidden=!n;
 }
 $("lines").addEventListener("click",e=>{const d=e.target.closest("[data-dec]"),i=e.target.closest("[data-inc]");
  if(d){cart[d.dataset.dec]--;if(cart[d.dataset.dec]<=0)delete cart[d.dataset.dec]}if(i)cart[i.dataset.inc]++;if(d||i){save();renderCart()}});
@@ -494,6 +554,53 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")sheet.hidden=true});
 $("copyMsg").onclick=async()=>{const note=$("copyNote");const m=message();if(!m)return;
  try{await navigator.clipboard.writeText(m);note.textContent="Mensaje copiado. Péguelo en WhatsApp."}catch(err){const r=document.createRange();r.selectNodeContents($("msg"));const s=getSelection();s.removeAllRanges();s.addRange(r);note.textContent="Mensaje seleccionado. Cópielo y péguelo en WhatsApp."}note.hidden=false};
 renderFilters();renderGrid();renderCart();
+
+// cobro con ONVO: SINPE Móvil por ONVO o tarjeta (Kevin 1-dic). El total lo recalcula el Worker, nunca se cobra lo que diga la página.
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"http://localhost:8840":"https://innovaplay-cobro.innovazone-cr.workers.dev";
+const pf=$("payForm"),paySheet=$("paySheet"),payBody=$("payBody");
+const metodo=()=>pf.metodo.value;
+function syncMetodo(){$("sinpeFields").hidden=metodo()!=="sinpe"}
+pf.addEventListener("change",syncMetodo);syncMetodo();
+try{const d=JSON.parse(localStorage.getItem("ip-datos")||"{}");["nombre","whatsapp","sinpe","cedula","cedulaTipo"].forEach(k=>{if(d[k])pf[k].value=d[k]})}catch(e){}
+const tel=v=>String(v||"").replace(/\D/g,"").replace(/^506(?=\d{8}$)/,"");
+const fmtTel=v=>{const d=tel(v);return d.length===8?d.slice(0,4)+"-"+d.slice(4):v};
+function payErr(t){const e=$("payErr");e.textContent=t;e.hidden=!t}
+pf.addEventListener("submit",async e=>{e.preventDefault();payErr("");
+ const d={nombre:pf.nombre.value.trim(),whatsapp:pf.whatsapp.value,metodo:metodo(),sinpe:pf.sinpe.value||pf.whatsapp.value,cedula:pf.cedula.value,cedulaTipo:Number(pf.cedulaTipo.value)};
+ if(d.nombre.length<2)return payErr("Escriba su nombre.");
+ if(!/^[245678]\d{7}$/.test(tel(d.whatsapp)))return payErr("Revise su número de WhatsApp: son 8 dígitos.");
+ if(d.metodo==="sinpe"){if(!/^[245678]\d{7}$/.test(tel(d.sinpe)))return payErr("Revise el número desde el que hará el SINPE.");
+  const c=String(d.cedula).replace(/\D/g,"");if(!({0:[9],1:[11,12],3:[10]})[d.cedulaTipo].includes(c.length))return payErr("Revise la cédula: física son 9 dígitos, DIMEX 11 o 12 y jurídica 10.")}
+ try{localStorage.setItem("ip-datos",JSON.stringify({nombre:d.nombre,whatsapp:d.whatsapp,sinpe:pf.sinpe.value,cedula:d.cedula,cedulaTipo:d.cedulaTipo}))}catch(e){}
+ const btn=$("payBtn");btn.disabled=true;const txt=btn.innerHTML;btn.textContent="Preparando su pago…";
+ try{const r=await fetch(API+"/api/pedido",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart,...d})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error||"No pudimos crear el cobro.");
+  try{localStorage.setItem("ip-pedido",JSON.stringify({id:j.id,t:j.t}))}catch(e){}
+  if(j.metodo==="tarjeta"){location.href=j.url;return}
+  sheet.hidden=true;showSinpe(j);poll(j.id,j.t);
+ }catch(err){payErr(err.message||"No pudimos crear el cobro. Intente de nuevo o escríbanos por WhatsApp.")}
+ finally{btn.disabled=false;btn.innerHTML=txt}
+});
+function showSinpe(j){paySheet.hidden=false;payBody.innerHTML=`<div class="paybox"><span class="eyebrow">Pedido ${j.codigo}</span>
+ <p>Haga un SINPE Móvil de</p><span class="amt">${crc(j.total)}</span><p>al número</p><span class="to">${j.sinpe_onvo}</span>
+ <p>Es el número de <b>ONVO</b>, nuestra plataforma de pago. Hágalo desde el <b>${fmtTel(j.desde)}</b> y por el monto exacto, así lo reconoce solo.</p>
+ <span class="wait"><i></i>Esperando su SINPE…</span></div>`}
+let polling=0;
+async function poll(id,t){const mine=++polling;for(let i=0;i<180&&mine===polling;i++){
+ try{const r=await fetch(`${API}/api/pedido/${id}?t=${encodeURIComponent(t)}`);if(r.ok){const j=await r.json();if(j.estado==="pagado"){showPagado(j);return}}}catch(e){}
+ await new Promise(r=>setTimeout(r,i<24?5000:15000))}}
+function showPagado(j){paySheet.hidden=false;
+ const det=j.lineas.map(l=>`${l.cant} × ${l.nombre}`).join("\n");
+ const m=`Hola, ya pagué mi pedido ${j.codigo} en InnovaPlay por ${crc(j.total)} con ${j.metodo==="sinpe"?"SINPE Móvil":"tarjeta"}:\n\n${det}\n\nComprobante ONVO: ${j.onvo_id}`;
+ payBody.innerHTML=`<div class="paybox"><span class="okmark">✓</span><h3 style="font-size:26px">¡Pago recibido!</h3>
+ <p>Pedido <b>${j.codigo}</b> por <b>${crc(j.total)}</b>. Su perfil le llega por WhatsApp desde el <b>6257-8178</b> en minutos.</p>
+ <a class="btn wa big" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Abrir WhatsApp con mi pedido</a></div>`;
+ cart={};save();renderCart();try{localStorage.removeItem("ip-pedido")}catch(e){}}
+$("closePay").onclick=()=>{paySheet.hidden=true};
+// regreso del pago con tarjeta: ?pedido=&t=
+(()=>{const q=new URLSearchParams(location.search);const id=q.get("pedido"),t=q.get("t");
+ if(id&&t){paySheet.hidden=false;payBody.innerHTML=`<div class="paybox"><span class="wait"><i></i>Confirmando su pago…</span></div>`;poll(id,t);history.replaceState(null,"",location.pathname)}
+ else if(q.get("pago")==="cancelado"){history.replaceState(null,"",location.pathname)}})();
 
 // movimiento
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
