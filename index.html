@@ -67,6 +67,12 @@ nav .links a{text-decoration:none}
 .hero .lead{font-size:clamp(16px,1.6vw,19px);color:rgba(255,255,255,.86);max-width:44ch;margin-top:18px}
 .hero .lead b{color:#fff}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.quick button{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:inherit;font:inherit;cursor:pointer;text-align:left;backdrop-filter:blur(6px)}
+.quick button:hover{background:rgba(255,255,255,.2)}
+.quick .lg{width:38px;height:38px;border-radius:10px;flex:none}
+.quick b{display:block;font-size:14.5px}.quick span.pz{font-size:13px;opacity:.85}
+.trust2{font-size:12.5px;color:var(--mut);text-align:center;margin-top:6px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:rgba(255,255,255,.86)}
 .ticks span::before{content:"✓";color:#7DD3FC;font-weight:700;margin-right:7px}
 .wallwrap{perspective:1300px}
@@ -306,6 +312,7 @@ footer b{color:var(--tx)}
     <h1>Su serie, hoy mismo.<br><span>Sin tarjeta.</span></h1>
     <p class="lead">Netflix, Disney+, Max, Spotify y más, <b>desde ₡2.500 al mes</b>. Paga por SINPE Móvil o con tarjeta y su perfil le llega por WhatsApp en minutos.</p>
     <div class="ctas"><a class="btn w" href="#catalogo">Ver precios</a><a class="btn g" href="#combos">Ver combos</a></div>
+    <div class="quick" id="quick" aria-label="Pedir rápido"></div>
     <div class="ticks"><span>SINPE o tarjeta</span><span>Llega en minutos</span><span>Si falla, se lo reponemos</span></div>
   </div>
   <div class="wallwrap" aria-label="Plataformas disponibles"><div class="wall" id="wall"></div></div>
@@ -442,6 +449,7 @@ footer b{color:var(--tx)}
     <p class="err" id="payErr" hidden></p>
     <button class="btn p big" type="submit" id="payBtn">Pagar <span id="payAmt">₡0</span></button>
     <p class="secure" id="secure">Mismo precio con SINPE o tarjeta</p>
+    <p class="trust2">Le cobra InnovaZone S.R.L., cédula jurídica 3-102-942590. De 8 a. m. a 8 p. m. su perfil llega en minutos; fuera de ese horario, a primera hora.</p>
   </form>
   <details class="alt"><summary>Prefiero escribir por WhatsApp primero</summary>
     <div class="msg" id="msg"></div>
@@ -456,6 +464,22 @@ footer b{color:var(--tx)}
 </div></div>
 
 <script>
+// ── Medición del embudo (equipo de conversión 2-dic): visita → agrega → carrito → pagar → pedido → pagado, por origen.
+// Va al Worker innovaplay-cobro /api/ev. Sin nombre ni teléfono: solo un id de visita al azar.
+const PIXEL=""; // píxel de Meta de la cuenta InnovaPlay act_1099784286429560; vacío = apagado
+const API_EV=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"http://localhost:8840":"https://innovaplay-cobro.innovazone-cr.workers.dev";
+const TRK=(()=>{let t={};try{t=JSON.parse(sessionStorage.getItem("ip-trk"))||{}}catch(e){}
+ const q=new URLSearchParams(location.search);
+ if(!t.sesion)t.sesion=Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+ if(!t.origen||q.get("utm_source")||q.get("fbclid")){t.origen=q.get("utm_source")||(q.get("fbclid")?"meta":/facebook|instagram/.test(document.referrer)?"meta":document.referrer?"referido":"directo");t.campana=q.get("utm_campaign")||"";t.anuncio=q.get("utm_content")||""}
+ try{sessionStorage.setItem("ip-trk",JSON.stringify(t))}catch(e){}return t})();
+const FBQ={agrega:"AddToCart",carrito:"ViewContent",pagar:"InitiateCheckout",pedido:"Lead",pagado:"Purchase"};
+if(PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView')}
+function ev(evento,x={}){const d={evento,sesion:TRK.sesion,origen:TRK.origen,campana:TRK.campana,anuncio:TRK.anuncio,item:x.item||"",valor:x.valor??null};
+ try{const b=JSON.stringify(d);if(!(navigator.sendBeacon&&navigator.sendBeacon(API_EV+"/api/ev",new Blob([b],{type:"text/plain"}))))fetch(API_EV+"/api/ev",{method:"POST",body:b,keepalive:true}).catch(()=>{})}catch(e){}
+ if(PIXEL&&window.fbq&&FBQ[evento])try{fbq("track",FBQ[evento],x.valor?{value:x.valor,currency:"CRC"}:{})}catch(e){}}
+ev("visita");
+document.addEventListener("click",e=>{const a=e.target.closest('a[href*="wa.me/"]');if(a)ev("whatsapp",{item:a.closest("#paySheet")?"tras-pago":a.closest("#sheet")?"carrito":"pagina"})},true);
 const WA="50671927485"; // WhatsApp de InnovaPlay 7192-7485, Kevin 2-dic; SINPE sigue al 6257-8178
 const SI="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/";
 const WM="https://upload.wikimedia.org/wikipedia/commons/";
@@ -503,6 +527,11 @@ $("row2").innerHTML=r2.map(chipOf).join("").repeat(2);
 document.querySelectorAll("[data-lg]").forEach(el=>{const p=BY[el.dataset.lg];el.style.background=p.bg;if(p.w)el.classList.add("wide");el.innerHTML=mark(p)});
 $("ghost").innerHTML=uniq.slice(0,12).map(p=>lg(p)).join("");
 
+// compra rápida: el que llega del anuncio pide en un toque, sin buscar en el catálogo
+const QUICK=[["nf-1","nf","Netflix",5900],["k1","nf","Combo Cine",11900],["de-1","de","Disney+ con ESPN",3900]];
+$("quick").innerHTML=QUICK.map(([k,ic,n,p])=>`<button type="button" data-quick="${k}">${lg(BY[ic])}<span><b>${n}</b><span class="pz">${crc(p)} al mes · Pedir</span></span></button>`).join("");
+$("quick").addEventListener("click",e=>{const b=e.target.closest("[data-quick]");if(!b)return;const k=b.dataset.quick;if(!ITEMS[k])return;cart[k]=(cart[k]||0)+1;save();renderCart();ev("agrega",{item:k,valor:ITEMS[k].p,rapida:1});sheet.hidden=false;ev("carrito");});
+
 // combos
 $("comboList").innerHTML=COMBOS.map(k=>`<article class="combo rv${k.star?" star":""}"><div class="band" style="background:${k.bg}">${k.ic.map(i=>lg(BY[i])).join("")}<span class="tag">${k.tag}</span></div><div class="body"><h3>${k.n}</h3><ul>${k.items.map(i=>`<li>${i}</li>`).join("")}</ul>
  <div class="price"><b>${crc(k.p)}</b><s>${crc(k.sep)}</s><span class="save">Ahorra ${crc(k.sep-k.p)}</span></div><p style="font-size:13px;color:var(--mut);margin-top:-6px">Por 1 mes</p><button class="btn ${k.star?"p":"o"}" type="button" data-add="${k.id}">Agregar combo</button></div></article>`).join("");
@@ -517,7 +546,7 @@ function card(p){const sel=plan[p.id]||"1";
 function renderGrid(){$("grid").innerHTML=P.filter(p=>cur==="Todas"||p.c===cur).map(card).join("")}
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;cur=b.dataset.cat;renderFilters();renderGrid()});
 $("grid").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;plan[b.dataset.plan]=b.dataset.v;b.closest("[data-card]").outerHTML=card(BY[b.dataset.plan])});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const id=b.dataset.add;cart[id]=(cart[id]||0)+1;save();renderCart();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const id=b.dataset.add;cart[id]=(cart[id]||0)+1;save();renderCart();ev("agrega",{item:id,valor:ITEMS[id]?.p});
  const bar=$("cartbar");bar.classList.remove("bump");void bar.offsetWidth;bar.classList.add("bump");
  const t=b.textContent;b.textContent="✓ Agregado";b.classList.add("done");setTimeout(()=>{b.textContent=t;b.classList.remove("done")},1100)});
 
@@ -539,7 +568,7 @@ function renderCart(){
 $("lines").addEventListener("click",e=>{const d=e.target.closest("[data-dec]"),i=e.target.closest("[data-inc]");
  if(d){cart[d.dataset.dec]--;if(cart[d.dataset.dec]<=0)delete cart[d.dataset.dec]}if(i)cart[i.dataset.inc]++;if(d||i){save();renderCart()}});
 const sheet=$("sheet");
-$("openCart").onclick=()=>{sheet.hidden=false;$("closeCart").focus()};
+$("openCart").onclick=()=>{sheet.hidden=false;$("closeCart").focus();ev("carrito")};
 $("closeCart").onclick=()=>{sheet.hidden=true};
 sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")sheet.hidden=true});
@@ -562,9 +591,10 @@ pf.addEventListener("submit",async e=>{e.preventDefault();payErr("");
  if(d.nombre.length<2)return payErr("Escriba su nombre.");
  if(!/^[245678]\d{7}$/.test(tel(d.whatsapp)))return payErr("Revise su número de WhatsApp: son 8 dígitos.");
  try{localStorage.setItem("ip-datos",JSON.stringify({nombre:d.nombre,whatsapp:d.whatsapp}))}catch(e){}
- const btn=$("payBtn");btn.disabled=true;const txt=btn.innerHTML;btn.textContent="Preparando su pago…";
- try{const r=await fetch(API+"/api/pedido",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart,...d})});
+ ev("pagar",{item:d.metodo,valor:lines().reduce((a,[id,q])=>a+ITEMS[id].p*q,0)});const btn=$("payBtn");btn.disabled=true;const txt=btn.innerHTML;btn.textContent="Preparando su pago…";
+ try{const r=await fetch(API+"/api/pedido",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart,...d,origen:TRK.origen,sesion:TRK.sesion})});
   const j=await r.json();if(!r.ok)throw new Error(j.error||"No pudimos crear el cobro.");
+  ev("pedido",{item:j.metodo,valor:j.total});
   if(j.metodo==="tarjeta"){location.href=j.url;return}
   sheet.hidden=true;showSinpe(j);
  }catch(err){payErr(err.message||"No pudimos crear el cobro. Intente de nuevo o escríbanos por WhatsApp.")}
@@ -583,7 +613,7 @@ let polling=0;
 async function poll(id,t){const mine=++polling;for(let i=0;i<180&&mine===polling;i++){
  try{const r=await fetch(`${API}/api/pedido/${id}?t=${encodeURIComponent(t)}`);if(r.ok){const j=await r.json();if(j.estado==="pagado"){showPagado(j);return}}}catch(e){}
  await new Promise(r=>setTimeout(r,i<24?5000:15000))}}
-function showPagado(j){paySheet.hidden=false;
+function showPagado(j){paySheet.hidden=false;ev("pagado",{item:j.metodo,valor:j.total});
  const det=j.lineas.map(l=>`${l.cant} × ${l.nombre}`).join("\n");
  const m=`Hola, ya pagué mi Pedido #${j.codigo} en InnovaPlay por ${crc(j.total)} con ${j.metodo==="sinpe"?"SINPE Móvil":"tarjeta"}:\n\n${det}\n\nComprobante ONVO: ${j.onvo_id}`;
  payBody.innerHTML=`<div class="paybox"><span class="okmark">✓</span><h3 style="font-size:26px">¡Pago recibido!</h3>
