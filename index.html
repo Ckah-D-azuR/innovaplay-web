@@ -420,7 +420,7 @@ footer b{color:var(--tx)}
 <footer><div class="in">
   <span class="logo">Innova<b>Play</b></span>
   <p>Netflix, Disney+, Max, Prime Video, Paramount+, ViX, Apple TV, Rakuten Viki, DramaBox, Crunchyroll, Spotify, Amazon Music, ChatGPT, Duolingo y sus logos son marcas de sus respectivos dueños y se muestran solo para identificar cada plataforma. InnovaPlay no está afiliado a ninguna de ellas ni las representa. Usted recibe un perfil administrado por InnovaPlay, no una cuenta a su nombre.</p>
-  <p>WhatsApp: <b>6257-8178</b> · Costa Rica · Una empresa del Grupo InnovaZone</p>
+  <p>WhatsApp: <b>7192-7485</b> · Costa Rica · Una empresa del Grupo InnovaZone</p>
 </div></footer>
 
 <div class="cartbar" id="cartbar" aria-live="polite">
@@ -456,7 +456,7 @@ footer b{color:var(--tx)}
 </div></div>
 
 <script>
-const WA="50662578178"; // WhatsApp principal 6257-8178, Kevin 1-dic
+const WA="50671927485"; // WhatsApp de InnovaPlay 7192-7485, Kevin 2-dic; SINPE sigue al 6257-8178
 const SI="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/";
 const WM="https://upload.wikimedia.org/wikipedia/commons/";
 // Logos reales por orden de Kevin 1-dic; se pintan en blanco sobre el color de cada marca
@@ -587,7 +587,7 @@ function showPagado(j){paySheet.hidden=false;
  const det=j.lineas.map(l=>`${l.cant} × ${l.nombre}`).join("\n");
  const m=`Hola, ya pagué mi Pedido #${j.codigo} en InnovaPlay por ${crc(j.total)} con ${j.metodo==="sinpe"?"SINPE Móvil":"tarjeta"}:\n\n${det}\n\nComprobante ONVO: ${j.onvo_id}`;
  payBody.innerHTML=`<div class="paybox"><span class="okmark">✓</span><h3 style="font-size:26px">¡Pago recibido!</h3>
- <p>Pedido <b>#${j.codigo}</b> por <b>${crc(j.total)}</b>. Su perfil le llega por WhatsApp desde el <b>6257-8178</b> en minutos.</p>
+ <p>Pedido <b>#${j.codigo}</b> por <b>${crc(j.total)}</b>. Su perfil le llega por WhatsApp desde el <b>7192-7485</b> en minutos.</p>
  <a class="btn wa big" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Abrir WhatsApp con mi pedido</a></div>`;
  cart={};save();renderCart();try{localStorage.removeItem("ip-pedido")}catch(e){}}
 $("closePay").onclick=()=>{paySheet.hidden=true};
